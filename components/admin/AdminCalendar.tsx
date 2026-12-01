@@ -462,6 +462,10 @@ export default function AdminCalendar() {
             <span>Booking.com</span>
           </div>
           <div className="flex items-center space-x-2">
+            <div className="w-4 h-4 bg-orange-100 border border-orange-200 flex items-center justify-center text-[8px] text-orange-700 font-bold">F</div>
+            <span>Ferienhausliebe</span>
+          </div>
+          <div className="flex items-center space-x-2">
             <div className="w-4 h-4 bg-blue-100 border border-blue-200 flex items-center justify-center text-[8px] text-blue-700 font-bold">D</div>
             <span>Direktbuchung</span>
           </div>
@@ -557,6 +561,7 @@ export default function AdminCalendar() {
                       <span className={`px-3 py-1.5 text-[10px] uppercase font-bold tracking-wider rounded-full ${
                         e.source === "AIRBNB" ? "bg-rose-100 text-rose-700" :
                         e.source === "BOOKING" ? "bg-indigo-100 text-indigo-700" :
+                        e.source === "FERIENHAUSLIEBE" ? "bg-orange-100 text-orange-700" :
                         e.source === "MANUELL" ? "bg-pink-100 text-pink-700" :
                         "bg-blue-100 text-blue-700"
                       }`}>

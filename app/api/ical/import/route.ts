@@ -4,6 +4,10 @@ export const runtime = 'nodejs';
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { auth } from '@/auth';
+import { isIcalendar, parseICS } from '@/lib/ical';
+
+const FERIENHAUSLIEBE_ICAL = (accommodationId: string) =>
+  `https://ferienhausliebe.de/?feed=mphb.ics&accommodation_id=${accommodationId}`;
 
 export async function POST(req: Request) {
   try {
@@ -35,6 +39,11 @@ export async function POST(req: Request) {
       { url: process.env.BOOKING_ICAL_RESIDENCE, room: "THE RESIDENCE", source: "BOOKING" },
       { url: process.env.BOOKING_ICAL_RETREAT, room: "THE RETREAT", source: "BOOKING" },
       { url: process.env.BOOKING_ICAL_HIDEAWAY, room: "THE ALPINE HIDEAWAY", source: "BOOKING" },
+      // ferienhausliebe.de (seit November 2026). Die Feed-Adressen enthalten nur die
+      // öffentliche Unterkunfts-ID, darum stehen sie hier statt als Umgebungsvariable.
+      { url: FERIENHAUSLIEBE_ICAL("1215359"), room: "THE RESIDENCE", source: "FERIENHAUSLIEBE" },
+      { url: FERIENHAUSLIEBE_ICAL("1220031"), room: "THE RETREAT", source: "FERIENHAUSLIEBE" },
+      { url: FERIENHAUSLIEBE_ICAL("1321118"), room: "THE ALPINE HIDEAWAY", source: "FERIENHAUSLIEBE" },
       // Support manual override from request body if needed
       ...urlsToSync.map((u: string) => ({ url: u, room: "ALL", source: u.includes('booking') ? 'BOOKING' : 'EXTERNAL' }))
     ].filter(c => c.url);
@@ -49,8 +58,12 @@ export async function POST(req: Request) {
         if (!response.ok) continue;
         
         const icsData = await response.text();
+        if (!isIcalendar(icsData)) {
+          console.error(`Kein Kalender von ${cal.url} – bisherige Sperren bleiben stehen`);
+          continue;
+        }
         const events = parseICS(icsData);
-        
+
         // Clear out old synced dates for this specific room and source
         await db.blockedDate.deleteMany({
           where: { source: cal.source, room: cal.room }
@@ -83,43 +96,4 @@ export async function POST(req: Request) {
 
 export async function GET(req: Request) {
   return POST(req);
-}
-
-// Custom lightweight iCal parser to avoid node-ical Turbopack compiler bugs
-function parseICS(icsData: string) {
-  const events = [];
-  const lines = icsData.split(/\r?\n/);
-  let currentEvent: any = null;
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (line.startsWith('BEGIN:VEVENT')) {
-      currentEvent = {};
-    } else if (line.startsWith('END:VEVENT')) {
-      if (currentEvent && currentEvent.start && currentEvent.end) {
-        events.push(currentEvent);
-      }
-      currentEvent = null;
-    } else if (currentEvent) {
-      if (line.startsWith('DTSTART')) {
-        const val = line.substring(line.indexOf(':') + 1);
-        currentEvent.start = parseIcalDate(val);
-      } else if (line.startsWith('DTEND')) {
-        const val = line.substring(line.indexOf(':') + 1);
-        currentEvent.end = parseIcalDate(val);
-      } else if (line.startsWith('SUMMARY')) {
-        currentEvent.summary = line.substring(line.indexOf(':') + 1);
-      }
-    }
-  }
-  return events;
-}
-
-function parseIcalDate(val: string) {
-  // val is like 20250323 or 20250323T140000Z
-  const y = val.substring(0, 4);
-  const m = val.substring(4, 6);
-  const d = val.substring(6, 8);
-  // Set to midday to safely avoid timezone offset shifting dates backwards into previous day
-  return new Date(`${y}-${m}-${d}T12:00:00Z`);
 }
