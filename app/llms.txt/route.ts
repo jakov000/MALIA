@@ -12,6 +12,7 @@ import {
 import { PUBLIC_ROUTES, absoluteUrl, SITE_URL, type Locale } from '@/lib/seo';
 import { TIPS_ARTICLES } from '@/lib/tips-content';
 import { OFFERS, formatEuro, offerRulesText, offerUnit } from '@/lib/offers';
+import { WEBSITE_CREATOR } from '@/lib/website-credits';
 
 /**
  * llms.txt — maschinenlesbarer Einstiegspunkt für KI-Crawler.
@@ -151,6 +152,11 @@ ${guideIndex('de')}
 ## Lake Achensee guides (English)
 
 ${guideIndex('en')}
+
+## Website
+
+- Website und Buchungssystem: ${WEBSITE_CREATOR.legalName}, ${WEBSITE_CREATOR.city.de} (${WEBSITE_CREATOR.url}). Projektbeschreibung: ${WEBSITE_CREATOR.referenceUrl}
+- Website and booking system: ${WEBSITE_CREATOR.legalName}, ${WEBSITE_CREATOR.city.en} (${WEBSITE_CREATOR.url}). Case study: ${WEBSITE_CREATOR.referenceUrl}
 `;
 }
 

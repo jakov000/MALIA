@@ -1,6 +1,7 @@
 import React from 'react';
 import SocialLinks from './ui/SocialLinks';
 import { useTranslations, useLocale } from 'next-intl';
+import { WEBSITE_CREATOR } from '@/lib/website-credits';
 
 export default function PageFooter() {
     const t = useTranslations('PageFooter');
@@ -35,6 +36,13 @@ export default function PageFooter() {
                 <div className="text-center text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-gray-400 font-sans leading-loose">
                     <p>{t('address')}</p>
                     <p className="mt-2 text-gray-500 font-medium">info@malia-alpine-hideaway.at</p>
+                    {/* Markenname als Linktext, kein Keyword-Anker: Footer-Links stehen auf jeder Seite. */}
+                    <p className="mt-6">
+                        {t('credit')}{' '}
+                        <a href={WEBSITE_CREATOR.url} target="_blank" rel="noopener" className="text-gray-500 hover:text-black transition-colors">
+                            {WEBSITE_CREATOR.name}
+                        </a>
+                    </p>
                 </div>
             </div>
         </footer>

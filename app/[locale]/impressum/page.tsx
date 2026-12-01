@@ -3,6 +3,7 @@ import PageFooter from "@/components/PageFooter";
 
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/page-metadata';
+import { WEBSITE_CREATOR } from '@/lib/website-credits';
 
 export const generateMetadata = pageMetadata('imprint', '/impressum');
 
@@ -33,6 +34,20 @@ export default async function Impressum({ params }: { params: Promise<{ locale: 
                     <div>
                         <h2 className="font-bold text-sm uppercase tracking-widest text-stone-500 mb-2">{t('info_title')}</h2>
                         <p>{t.rich('info_details', richOptions)}</p>
+                    </div>
+
+                    <div>
+                        <h2 className="font-bold text-sm uppercase tracking-widest text-stone-500 mb-2">{t('website_title')}</h2>
+                        <p>
+                            {t.rich('website_credit', {
+                                solvetrail: (chunks) => (
+                                    <a href={WEBSITE_CREATOR.url} target="_blank" rel="noopener" className="underline">{chunks}</a>
+                                ),
+                                referenz: (chunks) => (
+                                    <a href={WEBSITE_CREATOR.referenceUrl} target="_blank" rel="noopener" className="underline">{chunks}</a>
+                                ),
+                            })}
+                        </p>
                     </div>
 
                     <div className="pt-8 border-t border-stone-100">

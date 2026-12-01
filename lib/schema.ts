@@ -9,6 +9,7 @@ import {
 } from '@/lib/property-facts';
 import { SITE_URL, OG_IMAGE, absoluteUrl, type Locale } from '@/lib/seo';
 import { offerUnit, type Offer } from '@/lib/offers';
+import { WEBSITE_CREATOR } from '@/lib/website-credits';
 
 /**
  * Schema.org-Bausteine. Alle Werte stammen aus lib/property-facts.ts,
@@ -146,6 +147,30 @@ export function unitBreadcrumbSchema(unit: Unit, locale: Locale) {
     { name: locale === 'de' ? 'Unsere Hideaways' : 'Our Hideaways', path: '/our-hideaways' },
     { name: unit.name, path: unit.path },
   ]);
+}
+
+/**
+ * Die Website selbst. creator verweist auf die Organisation im Markup von
+ * solvetrail.de (gleiche @id), damit Suchmaschinen und KI-Systeme beide
+ * Einträge als dieselbe Agentur zusammenführen.
+ */
+export function websiteSchema(locale: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: PROPERTY.name,
+    url: absoluteUrl(locale, ''),
+    inLanguage: locale === 'de' ? 'de-AT' : 'en',
+    publisher: { '@id': ORGANIZATION_ID },
+    creator: {
+      '@type': 'Organization',
+      '@id': WEBSITE_CREATOR.id,
+      name: WEBSITE_CREATOR.name,
+      legalName: WEBSITE_CREATOR.legalName,
+      url: WEBSITE_CREATOR.url,
+    },
+  };
 }
 
 /** Organisation/Website-Entität für die Markensuche. */

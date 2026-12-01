@@ -556,7 +556,9 @@
     "contact_info": "Julia: +43 676 5925596<br></br>Madleine: +43 676 6207866<br></br>Email: info@malia-alpine-hideaway.at<br></br>Web: www.malia-alpine-hideaway.at",
     "info_title": "Information",
     "info_details": "VAT Number: ATU12345678<br></br>Competent Chamber: Tyrol Chamber of Commerce<br></br>Place of Jurisdiction: Schwaz",
-    "dispute": "Consumers have the option to submit complaints to the EU Online Dispute Resolution platform: <link>http://ec.europa.eu/odr</link>. You can also send any complaints to the email address given above."
+    "dispute": "Consumers have the option to submit complaints to the EU Online Dispute Resolution platform: <link>http://ec.europa.eu/odr</link>. You can also send any complaints to the email address given above.",
+    "website_title": "Website & booking system",
+    "website_credit": "Concept, design and technical implementation of the website and booking system: <solvetrail>SolveTrail GbR</solvetrail>, Nuremberg. More about the project: <referenz>MALIA case study at SolveTrail</referenz> (in German)."
   },
   "PageFooter": {
     "faq": "FAQ",
@@ -565,7 +567,8 @@
     "privacy": "Privacy Policy",
     "privacySettings": "Cookie settings",
     "newsletter": "Sign up for inspiration",
-    "address": "MALIA Alpine Hideaway — Family Madleine & Julia — Ländbergstraße 6 — 6213 Pertisau"
+    "address": "MALIA Alpine Hideaway — Family Madleine & Julia — Ländbergstraße 6 — 6213 Pertisau",
+    "credit": "Website & booking system:"
   },
   "Footer": {
     "whatsapp_title": "Message us on WhatsApp",
