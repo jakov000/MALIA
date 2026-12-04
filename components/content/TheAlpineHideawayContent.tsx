@@ -3,6 +3,7 @@ import React from 'react';
 import PageFooter from '@/components/PageFooter';
 import Button from '@/components/ui/Button';
 import ImageSlideshow from '@/components/ui/ImageSlideshow';
+import { areaImages } from '@/lib/data';
 import { motion } from 'framer-motion';
 import { useTranslations, useLocale } from 'next-intl';
 
@@ -36,77 +37,15 @@ export default function TheAlpineHideawayContent() {
   ];
 
   const HIDEAWAY_ROOMS = [
-    { id: 'room1', category: tList('room1.category'), title: tList('room1.title'), subtitle: tList('room1.subtitle'), images: [
-        "/pictures/hideaways/alpine/Zimmer1/IMG_0889.jpeg",
-        "/pictures/hideaways/alpine/Zimmer1/IMG_1151.jpeg",
-        "/pictures/hideaways/alpine/Zimmer1/IMG_3141.jpeg"
-    ] },
-    { id: 'room2', category: tList('room2.category'), title: tList('room2.title'), subtitle: tList('room2.subtitle'), images: [
-        "/pictures/hideaways/alpine/Zimmer2/IMG_1385 (1).jpeg",
-        "/pictures/hideaways/alpine/Zimmer2/IMG_1393.jpeg",
-        "/pictures/hideaways/alpine/Zimmer2/IMG_1406.jpeg",
-        "/pictures/hideaways/alpine/Zimmer2/IMG_3045.jpeg",
-        "/pictures/hideaways/alpine/Zimmer2/bad madleine 1.jpg",
-        "/pictures/hideaways/alpine/Zimmer2/bad madleine 2.jpg",
-        "/pictures/hideaways/alpine/Zimmer2/madleine_ausblick Sommer.jpeg",
-        "/pictures/hideaways/alpine/Zimmer2/madleine_ausblick Winter 2.jpeg"
-    ] },
-    { id: 'room3', category: tList('room3.category'), title: tList('room3.title'), subtitle: tList('room3.subtitle'), images: [
-        "/pictures/hideaways/alpine/Zimmer3/Bad Juli 1.jpeg",
-        "/pictures/hideaways/alpine/Zimmer3/IMG_1344.jpeg",
-        "/pictures/hideaways/alpine/Zimmer3/IMG_1366.jpeg",
-        "/pictures/hideaways/alpine/Zimmer3/IMG_1374.jpeg",
-        "/pictures/hideaways/alpine/Zimmer3/bad julia 2.jpg",
-        "/pictures/hideaways/alpine/Zimmer3/bad julia.jpg"
-    ] },
-    { id: 'room4', category: tList('room4.category'), title: tList('room4.title'), subtitle: tList('room4.subtitle'), images: [
-        "/pictures/hideaways/alpine/Zimmer4/Bad Maria 1.jpg",
-        "/pictures/hideaways/alpine/Zimmer4/IMG_1429.jpeg",
-        "/pictures/hideaways/alpine/Zimmer4/IMG_1434.jpeg",
-        "/pictures/hideaways/alpine/Zimmer4/IMG_1445.jpeg",
-        "/pictures/hideaways/alpine/Zimmer4/IMG_1447.jpeg",
-        "/pictures/hideaways/alpine/Zimmer4/bad maria 3.jpg",
-        "/pictures/hideaways/alpine/Zimmer4/bad maria.png",
-        "/pictures/hideaways/alpine/Zimmer4/zimmer maria.jpg"
-    ] },
-    { id: 'room5', category: tList('room5.category'), title: tList('room5.title'), subtitle: tList('room5.subtitle'), images: [
-        "/pictures/hideaways/alpine/Zimmer5/804CEFBC-C6C4-45D1-98C6-CFB0DEE667B2.JPG",
-        "/pictures/hideaways/alpine/Zimmer5/IMG_1470.jpeg",
-        "/pictures/hideaways/alpine/Zimmer5/IMG_1473.jpeg",
-        "/pictures/hideaways/alpine/Zimmer5/IMG_1501.jpeg",
-        "/pictures/hideaways/alpine/Zimmer5/IMG_1504.jpeg"
-    ] },
-    { id: 'wellness', category: tList('wellness.category'), title: tList('wellness.title'), subtitle: tList('wellness.subtitle'), images: [
-        "/pictures/hideaways/alpine/Wellness/IMG_1111.jpeg",
-        "/pictures/hideaways/alpine/Wellness/IMG_1283.jpeg",
-        "/pictures/hideaways/alpine/Wellness/IMG_1289.jpeg",
-        "/pictures/hideaways/alpine/Wellness/IMG_1296.jpeg",
-        "/pictures/hideaways/alpine/Wellness/IMG_1310.jpeg",
-        "/pictures/hideaways/alpine/Wellness/IMG_1327.jpeg",
-        "/pictures/hideaways/alpine/Wellness/IMG_1385.jpeg"
-    ] },
-    { id: 'kueche', category: tList('kueche.category'), title: tList('kueche.title'), subtitle: tList('kueche.subtitle'), images: [
-        "/pictures/hideaways/alpine/Küche/Esstisch.JPG",
-        "/pictures/hideaways/alpine/Küche/IMG_1236 (1).jpeg",
-        "/pictures/hideaways/alpine/Küche/IMG_1244.jpeg",
-        "/pictures/hideaways/alpine/Küche/Küche 4.JPG",
-        "/pictures/hideaways/alpine/Küche/küche 2.JPG",
-        "/pictures/hideaways/alpine/Küche/küche 3.JPG"
-    ] },
-    { id: 'wohnzimmer', category: tList('wohnzimmer.category'), title: tList('wohnzimmer.title'), subtitle: tList('wohnzimmer.subtitle'), images: [
-        "/pictures/hideaways/alpine/Wohnzimmer/IMG_0972.jpeg",
-        "/pictures/hideaways/alpine/Wohnzimmer/IMG_1022.jpeg",
-        "/pictures/hideaways/alpine/Wohnzimmer/IMG_1200.jpeg",
-        "/pictures/hideaways/alpine/Wohnzimmer/IMG_3169.jpeg",
-        "/pictures/hideaways/alpine/Wohnzimmer/IMG_3205.jpeg",
-        "/pictures/hideaways/alpine/Wohnzimmer/IMG_3209.jpeg",
-        "/pictures/hideaways/alpine/Wohnzimmer/IMG_3217.jpeg"
-    ] },
-    { id: 'aussen', category: tList('aussen.category'), title: tList('aussen.title'), subtitle: tList('aussen.subtitle'), images: [
-        "/pictures/hideaways/alpine/HausAußen/haus sommer.png",
-        "/pictures/hideaways/alpine/HausAußen/haus winter 2.jpeg",
-        "/pictures/hideaways/alpine/HausAußen/haus winter.jpeg"
-    ] }
+    { id: 'room1', category: tList('room1.category'), title: tList('room1.title'), subtitle: tList('room1.subtitle'), images: areaImages('room-1') },
+    { id: 'room2', category: tList('room2.category'), title: tList('room2.title'), subtitle: tList('room2.subtitle'), images: areaImages('room-2') },
+    { id: 'room3', category: tList('room3.category'), title: tList('room3.title'), subtitle: tList('room3.subtitle'), images: areaImages('room-3') },
+    { id: 'room4', category: tList('room4.category'), title: tList('room4.title'), subtitle: tList('room4.subtitle'), images: areaImages('room-4') },
+    { id: 'room5', category: tList('room5.category'), title: tList('room5.title'), subtitle: tList('room5.subtitle'), images: areaImages('room-5') },
+    { id: 'wellness', category: tList('wellness.category'), title: tList('wellness.title'), subtitle: tList('wellness.subtitle'), images: areaImages('wellness') },
+    { id: 'kueche', category: tList('kueche.category'), title: tList('kueche.title'), subtitle: tList('kueche.subtitle'), images: areaImages('kitchen') },
+    { id: 'wohnzimmer', category: tList('wohnzimmer.category'), title: tList('wohnzimmer.title'), subtitle: tList('wohnzimmer.subtitle'), images: areaImages('living') },
+    { id: 'aussen', category: tList('aussen.category'), title: tList('aussen.title'), subtitle: tList('aussen.subtitle'), images: areaImages('outdoor') }
   ];
 
   return (

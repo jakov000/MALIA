@@ -3,6 +3,7 @@ import React from 'react';
 import PageFooter from '@/components/PageFooter';
 import Button from '@/components/ui/Button';
 import ImageSlideshow from '@/components/ui/ImageSlideshow';
+import { areaImages } from '@/lib/data';
 import { motion } from 'framer-motion';
 import { useTranslations, useLocale } from 'next-intl';
 
@@ -35,18 +36,8 @@ export default function TheRetreatContent() {
   ];
 
   const RETREAT_ROOMS = [
-    { id: 'room5', category: tList('room5.category'), title: tList('room5.title'), subtitle: tList('room5.subtitle'), images: [
-        "/pictures/hideaways/alpine/Zimmer5/804CEFBC-C6C4-45D1-98C6-CFB0DEE667B2.JPG",
-        "/pictures/hideaways/alpine/Zimmer5/IMG_1470.jpeg",
-        "/pictures/hideaways/alpine/Zimmer5/IMG_1473.jpeg",
-        "/pictures/hideaways/alpine/Zimmer5/IMG_1501.jpeg",
-        "/pictures/hideaways/alpine/Zimmer5/IMG_1504.jpeg"
-    ] },
-    { id: 'aussen', category: tList('aussen.category'), title: tList('aussen.title'), subtitle: tList('aussen.subtitle'), images: [
-        "/pictures/hideaways/alpine/HausAußen/haus sommer.png",
-        "/pictures/hideaways/alpine/HausAußen/haus winter 2.jpeg",
-        "/pictures/hideaways/alpine/HausAußen/haus winter.jpeg"
-    ] }
+    { id: 'room5', category: tList('room5.category'), title: tList('room5.title'), subtitle: tList('room5.subtitle'), images: areaImages('room-5') },
+    { id: 'aussen', category: tList('aussen.category'), title: tList('aussen.title'), subtitle: tList('aussen.subtitle'), images: areaImages('outdoor') }
   ];
 
   return (

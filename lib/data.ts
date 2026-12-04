@@ -228,3 +228,14 @@ export const FEELING_AREAS: RoomArea[] = [
         ]
     },
 ];
+
+/**
+ * Fotos eines Bereichs. Die Hideaway-Detailseiten zeigen dieselbe Auswahl wie
+ * "The Feeling" – eine Liste statt Kopien, damit beim nächsten Fototausch nicht
+ * wieder Verweise auf gelöschte Dateien stehen bleiben (so geschehen im April 2026).
+ */
+export function areaImages(id: string): string[] {
+    const area = FEELING_AREAS.find((a) => a.id === id);
+    if (!area) throw new Error(`Unbekannter Bereich: ${id}`);
+    return area.images;
+}
